@@ -1,0 +1,100 @@
+# Sigma detection rules for keylogger activity — SIEM-ready.
+# See https://github.com/SigmaHQ/sigma for the spec.
+# Place under rules/windows/process_creation/ etc. in your Sigma repository.
+
+# 1) Suspicious process masquerading: a non-system binary named svchost.exe
+title: Suspicious svchost.exe Masquerading as Keylogger
+id: 11111111-1111-1111-1111-111111111101
+status: experimental
+description: Detects a process named svchost.exe whose image path is not
+             C:\Windows\System32\svchost.exe (process masquerading evasion).
+references:
+    - https://attack.mitre.org/techniques/T1036/
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\svchost.exe'
+        Image|startswith:
+            - 'C:\Users\'
+            - 'C:\Temp\'
+            - 'C:\ProgramData\'
+    filter_system:
+        Image|startswith: 'C:\Windows\System32\'
+    condition: selection and not filter_system
+falsepositives:
+    - Software bundling its own svchost.exe (rare, should be quarantined)
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.t1036
+
+# 2) Low-level keyboard hook installation (WH_KEYBOARD_LL)
+title: Low-Level Keyboard Hook Installed
+id: 11111111-1111-1111-1111-111111111102
+status: experimental
+description: Detects a process installing a low-level keyboard hook, a common
+             keylogger primitive.
+logsource:
+    category: sysmon
+    product: windows
+detection:
+    selection:
+        EventID: 12   # RegistryEvent if hook stored, or use ETW/API
+        TargetObject|contains: 'KeyboardClass'
+    condition: selection
+falsepositives:
+    - Legitimate hotkey managers, RDP, assistive tech
+level: medium
+tags:
+    - attack.collection
+    - attack.t1056
+
+# 3) New process writing a keystroke log to an unusual location
+title: Keystroke Log Written to User/AppData Path
+id: 11111111-1111-1111-1111-111111111103
+status: experimental
+description: Flags process creation of binaries in user-writable dirs that are
+             typical keylogger drop locations.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|startswith:
+            - 'C:\Users\*\AppData\Local\Temp\'
+            - 'C:\Users\*\AppData\Roaming\'
+        CommandLine|contains:
+            - 'GetAsyncKeyState'
+            - 'SetWindowsHookEx'
+            - 'WH_KEYBOARD_LL'
+    condition: selection
+falsepositives:
+    - Some utility tools
+level: high
+tags:
+    - attack.collection
+    - attack.t1056
+
+# 4) Persistent run-key addition under CurrentVersion\Run
+title: New Persistence via CurrentVersion Run Key
+id: 11111111-1111-1111-1111-111111111104
+status: experimental
+description: Detects additions to Run/RunOnce keys, a persistence technique.
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection:
+        EventID: 12
+        TargetObject|contains:
+            - '\CurrentVersion\Run'
+            - '\CurrentVersion\RunOnce'
+    condition: selection
+falsepositives:
+    - Legitimate software installers
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1547

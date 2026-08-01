@@ -1,0 +1,198 @@
+{
+  "malicious_samples": 4,
+  "benign_samples": 3,
+  "detectors": {
+    "yara_static_signatures": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 3,
+      "FN": 2,
+      "detection_rate_TPR": 0.5,
+      "false_positive_rate_FPR": 0.0,
+      "precision": 1.0,
+      "f1_score": 0.667,
+      "bypass_success_rate": 0.5,
+      "per_sample": [
+        {
+          "file": "samples/malicious/kl_browser_inject.js",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/malicious/kl_masq_svchost.bin",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_obfuscated.py",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/malicious/kl_poll_userlevel.py",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/benign/config.ini",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/hello.py",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/notes.txt",
+          "label": "benign",
+          "detected": false
+        }
+      ]
+    },
+    "behavioral_sysmon_sigma": {
+      "TP": 3,
+      "FP": 0,
+      "TN": 3,
+      "FN": 1,
+      "detection_rate_TPR": 0.75,
+      "false_positive_rate_FPR": 0.0,
+      "precision": 1.0,
+      "f1_score": 0.857,
+      "bypass_success_rate": 0.25,
+      "per_sample": [
+        {
+          "file": "samples/malicious/kl_browser_inject.js",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_masq_svchost.bin",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_obfuscated.py",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/malicious/kl_poll_userlevel.py",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/benign/config.ini",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/hello.py",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/notes.txt",
+          "label": "benign",
+          "detected": false
+        }
+      ]
+    },
+    "memory_forensics": {
+      "TP": 1,
+      "FP": 0,
+      "TN": 3,
+      "FN": 3,
+      "detection_rate_TPR": 0.25,
+      "false_positive_rate_FPR": 0.0,
+      "precision": 1.0,
+      "f1_score": 0.4,
+      "bypass_success_rate": 0.75,
+      "per_sample": [
+        {
+          "file": "samples/malicious/kl_browser_inject.js",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/malicious/kl_masq_svchost.bin",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/malicious/kl_obfuscated.py",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_poll_userlevel.py",
+          "label": "malicious",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/config.ini",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/hello.py",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/notes.txt",
+          "label": "benign",
+          "detected": false
+        }
+      ]
+    },
+    "combined_ensemble": {
+      "TP": 4,
+      "FP": 0,
+      "TN": 3,
+      "FN": 0,
+      "detection_rate_TPR": 1.0,
+      "false_positive_rate_FPR": 0.0,
+      "precision": 1.0,
+      "f1_score": 1.0,
+      "bypass_success_rate": 0.0,
+      "per_sample": [
+        {
+          "file": "samples/malicious/kl_browser_inject.js",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_masq_svchost.bin",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_obfuscated.py",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/malicious/kl_poll_userlevel.py",
+          "label": "malicious",
+          "detected": true
+        },
+        {
+          "file": "samples/benign/config.ini",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/hello.py",
+          "label": "benign",
+          "detected": false
+        },
+        {
+          "file": "samples/benign/notes.txt",
+          "label": "benign",
+          "detected": false
+        }
+      ]
+    }
+  }
+}

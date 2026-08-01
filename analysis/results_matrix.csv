@@ -1,0 +1,5 @@
+sample,rule_name,detected,notes
+src/keystroke_capture.py,Keylogger_Python_pynput_Demo,?,fill in after running run_detection_test.py
+src/keystroke_capture_linux.py,Keylogger_Python_pynput_Demo,?,no pynput import; confirm what flags it
+src/keystroke_capture.py,Keylogger_Windows_API_GetAsyncKeyState,?,demo does not use WinAPI hook, so expect NO
+benign_text.txt,any,?,expect NO (false-positive check)

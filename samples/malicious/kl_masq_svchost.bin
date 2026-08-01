@@ -1,0 +1,1 @@
+This process masquerades as svchost.exe and installs SetWindowsHookEx WH_KEYBOARD_LL. C:\\Users\\public\\svchost.exe GetAsyncKeyState

@@ -1,0 +1,13 @@
+technique_id,technique_name,tactic,project_component,detection_layer_that_covers_it
+T1056.001,Input Capture: Keylogging,Collection,All keylogger implementations (polling, hook, browser),Behavioral (hook detection) + Memory (unpacked strings)
+T1036,Masquerading,Defense Evasion,Process masquerading as svchost.exe,Behavioral (Sysmon image-path rule) + Sigma rule #1
+T1027,Obfuscated Files or Information,Defense Evasion,Obfuscated/packed payload,Memory forensics (disk vs memory divergence) + entropy heuristic
+T1547.001,Boot or Logon Autostart: Registry Run Keys,Persistence,Registry Run-key persistence,Sigma registry rule #4 + Sysmon EventID 12/13
+T1053.005,Scheduled Task/Job: Scheduled Task,Persistence,Scheduled-task persistence (conceptual),Sysmon EventID 1 + behavior
+T1071.001,Application Layer Protocol: Web Protocols,Command and Control,Browser keylogger /capture exfiltration over HTTP,Network beacon detection (c2_beacon_detection.py)
+T1041,Exfiltration Over C2 Channel,Exfiltration,C2 data exfiltration,Network beacon detection + JA3/JA3S
+T1005,Data from Local System,Collection,Keystroke log written to local disk,File monitoring (Sysmon EventID 11)
+T1562.001,Impair Defenses: Disable or Modify Tools,Defense Evasion,AV-killing (conceptual only, not implemented),N/A - documented but out of scope
+T1027.002,Obfuscated Files or Information: Software Packing,Defense Evasion,Packing to defeat static detection,Memory forensics
+T1213.001,Data from Information Repositories,Collection,Browser form capture,Network + behavior
+T1497,Virtualization/Sandbox Evasion,Defense Evasion,Anti-sandbox / delayed execution (conceptual),N/A - documented but out of scope

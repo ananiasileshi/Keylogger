@@ -1,0 +1,2 @@
+This is a completely normal text document about network security fundamentals.
+It contains no malicious code whatsoever. Just a student's study notes.

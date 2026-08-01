@@ -1,0 +1,33 @@
+# Sysmon configuration to enable the telemetry your detection rules need.
+# Load with:  sysmon -accepteula -i sysmon-config.xml
+# This is a *minimal detection-focused* config; expand as needed for your lab.
+
+<Sysmon schemaversion="4.22">
+    <!-- Process creation: needed for masquerading / drop-location rules -->
+    <EventFiltering>
+        <ProcessCreate onmatch="include">
+            <Image condition="contains">\svchost.exe</Image>
+            <Image condition="contains">\AppData</Image>
+            <Image condition="contains">\Temp</Image>
+            <!-- beware: include lists here can be broad; tune for your lab -->
+        </ProcessCreate>
+
+        <!-- Registry events: needed for persistence rules -->
+        <RegistryEvent onmatch="exclude"/>
+
+        <!-- Network connect: for exfiltration analysis -->
+        <NetworkConnect onmatch="exclude"/>
+
+        <!-- File creation: to spot keystroke log drops -->
+        <FileCreateTime onmatch="exclude"/>
+
+        <!-- Default deny rules -->
+        <RuleGroup name="default" groupRelation="or">
+            <ProcessAccess onmatch="exclude"/>
+            <DriverLoad onmatch="exclude"/>
+            <ImageLoad onmatch="exclude"/>
+            <CreateRemoteThread onmatch="exclude"/>
+            <RawAccessRead onmatch="exclude"/>
+        </RuleGroup>
+    </EventFiltering>
+</Sysmon>
