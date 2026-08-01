@@ -1,0 +1,12 @@
+# Ignore common image files and figure folders
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Ignore figure directories
+analysis/figures/
+detection/behavioral/figures/
+
+# Keep common text/code files
+!.gitattributes
